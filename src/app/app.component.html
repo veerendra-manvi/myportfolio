@@ -1,0 +1,18 @@
+<!-- SHELL - Main Layout -->
+<!-- Navigation Bar -->
+<app-navbar 
+  [activeSection]="activeSection"
+  (sectionClick)="onSectionClick($event)"
+  (ctaClick)="onCTAClick()">
+</app-navbar>
+
+<!-- Portfolio Content -->
+<app-portfolio-container></app-portfolio-container>
+
+<!-- Footer -->
+<app-footer 
+  [name]="personalInfo.name"
+  [github]="personalInfo.github"
+  [linkedin]="personalInfo.linkedin"
+  [email]="personalInfo.email">
+</app-footer>

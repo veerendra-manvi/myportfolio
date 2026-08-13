@@ -1,0 +1,289 @@
+<!-- PORTFOLIO CONTENT - All Sections -->
+
+<!-- HERO SECTION -->
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-greeting">Hi there! 👋</p>
+        <h1 class="hero-title"><span class="hero-name">{{ personalInfo.name }}</span> - {{ personalInfo.title }}</h1>
+        <p class="hero-subtitle">{{ personalInfo.subtitle }}</p>
+        <p class="hero-description">{{ personalInfo.location }}</p>
+        <div class="hero-ctas">
+          <button class="primary-btn" (click)="scrollToSection('projects')">View My Work</button>
+          <button class="secondary-btn" (click)="scrollToSection('contact')">Get In Touch</button>
+        </div>
+        <div class="social-links">
+          <a [href]="personalInfo.github" target="_blank" rel="noopener">GitHub</a>
+          <a [href]="personalInfo.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a [href]="personalInfo.hackerrank" target="_blank" rel="noopener">HackerRank</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- Add your own photo to src/assets/photo.jpeg -->
+        <img src="assets/photo.jpeg" alt="{{ personalInfo.name }}" class="profile-image">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <h3>Fresher, Ready to Build</h3>
+        <p>I'm a 2026 Computer Science Engineering graduate from Government Engineering College, Raichur (VTU), with a prior Diploma in Electrical &amp; Electronics Engineering. I completed a Java Full Stack training program at Tap Academy and a Python Full Stack internship at Edutainer, and I've delivered freelance web development work for a live client. I'm looking to start my career as a Java Full Stack Developer, building backend-heavy applications with clean, maintainable code.</p>
+        <div class="about-focus">
+          <div class="focus-item">Java &amp; Spring Boot Backend Development</div>
+          <div class="focus-item">REST API Design</div>
+          <div class="focus-item">Full Stack Development (React + Java/PHP)</div>
+          <div class="focus-item">Relational Database Design (MySQL)</div>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">2026</div>
+          <div class="stat-label">CSE Graduate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Core Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Training Programs</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Live Client Project</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills" class="skills">
+  <div class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div *ngFor="let category of getSkillCategories()" class="skill-category">
+        <h3>{{ category }}</h3>
+        <div class="skill-list">
+          <div *ngFor="let skill of skillCategories[category]" class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-level">{{ skill.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" [style.width.%]="skill.level"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="projects">
+  <div class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div *ngFor="let project of projects" class="project-card">
+        <div class="project-header">
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-type">{{ project.type }}</p>
+        </div>
+        <p class="project-company">{{ project.company }} • {{ project.tenure }}</p>
+        <p class="project-description">{{ project.description }}</p>
+        <div class="project-tech">
+          <strong>Tech Stack:</strong> {{ project.tech }}
+        </div>
+        <ul class="project-highlights">
+          <li *ngFor="let highlight of project.highlights">{{ highlight }}</li>
+        </ul>
+        <p class="project-impact">{{ project.impact }}</p>
+        <a *ngIf="project.link" [href]="project.link" target="_blank" rel="noopener" class="project-link">View Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK SECTION -->
+<section id="tech-stack" class="tech-stack">
+  <div class="container">
+    <h2 class="section-title">Technology Stack</h2>
+    <div class="tech-categories">
+      <div class="tech-category">
+        <h3>Languages</h3>
+        <div class="tech-list">
+          <span class="tech-badge">Java</span>
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">SQL</span>
+          <span class="tech-badge">JavaScript</span>
+        </div>
+      </div>
+      <div class="tech-category">
+        <h3>Backend</h3>
+        <div class="tech-list">
+          <span class="tech-badge">Spring Boot</span>
+          <span class="tech-badge">Servlets / JSP</span>
+          <span class="tech-badge">JDBC</span>
+          <span class="tech-badge">REST APIs</span>
+        </div>
+      </div>
+      <div class="tech-category">
+        <h3>Frontend</h3>
+        <div class="tech-list">
+          <span class="tech-badge">React.js</span>
+          <span class="tech-badge">HTML5/CSS3</span>
+          <span class="tech-badge">JavaScript</span>
+        </div>
+      </div>
+      <div class="tech-category">
+        <h3>Database &amp; Tools</h3>
+        <div class="tech-list">
+          <span class="tech-badge">MySQL</span>
+          <span class="tech-badge">Git/GitHub</span>
+          <span class="tech-badge">Postman</span>
+          <span class="tech-badge">JWT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE SECTION -->
+<section id="experience" class="experience">
+  <div class="container">
+    <h2 class="section-title">Experience &amp; Training</h2>
+    <div class="experience-timeline">
+      <div *ngFor="let exp of experience" class="experience-item">
+        <h3>{{ exp.role }}</h3>
+        <p class="exp-company">{{ exp.company }}</p>
+        <p class="exp-tenure">{{ exp.tenure }}</p>
+        <ul class="exp-description">
+          <li *ngFor="let highlight of exp.highlights">{{ highlight }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="education-section">
+      <h3 class="education-title">📚 Education</h3>
+      <div class="education-card">
+        <h4>{{ education.degree }}</h4>
+        <p>{{ education.institute }}</p>
+        <p class="edu-meta">{{ education.year }} • CGPA: {{ education.cgpa }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS SECTION -->
+<section id="certifications" class="blog">
+  <div class="container">
+    <h2 class="section-title">Certifications</h2>
+    <div class="blog-grid">
+      <div *ngFor="let cert of certifications" class="blog-card">
+        <div class="blog-meta">
+          <span class="blog-category">{{ cert.category }}</span>
+          <span class="blog-date">{{ cert.date }}</span>
+        </div>
+        <h3 class="blog-title">{{ cert.title }}</h3>
+        <p class="blog-excerpt">Issued by {{ cert.issuer }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="section-title">Let's Work Together</h2>
+    <div class="contact-content">
+      <div class="contact-info">
+        <p>I'm actively looking for opportunities as a Java Full Stack Developer. If you have a role that fits, or just want to connect, I'd love to hear from you.</p>
+
+        <div class="contact-method">
+          <h4>📧 Email</h4>
+          <a [href]="'mailto:' + personalInfo.email">{{ personalInfo.email }}</a>
+        </div>
+
+        <div class="contact-method">
+          <h4>☎ Phone</h4>
+          <a [href]="'tel:' + personalInfo.phone">{{ personalInfo.phone }}</a>
+        </div>
+
+        <div class="contact-method">
+          <h4>💬 WhatsApp</h4>
+          <a [href]="'https://wa.me/91' + getPhoneDigits()" target="_blank" rel="noopener">{{ personalInfo.phone }}</a>
+        </div>
+
+        <div class="contact-method">
+          <h4>🔗 Connect</h4>
+          <div class="social-links-contact">
+            <a [href]="personalInfo.linkedin" target="_blank" rel="noopener">LinkedIn</a> |
+            <a [href]="personalInfo.github" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form (ngSubmit)="onContactSubmit(contactForm)" #contactForm="ngForm">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your Name"
+                   [(ngModel)]="formData.name" required
+                   class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Your Email"
+                   [(ngModel)]="formData.email" required
+                   class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label>Subject</label>
+            <select name="subject"
+                    [(ngModel)]="formData.subject"
+                    (change)="onSubjectChange(formData.subject)"
+                    required
+                    class="form-control">
+              <option value="" disabled>Select a subject</option>
+              <option *ngFor="let option of subjectOptions" [value]="option">
+                {{ option }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group" *ngIf="showCustomSubject">
+            <label>Custom Subject</label>
+            <input type="text" name="customSubject" placeholder="Please specify..."
+                   [(ngModel)]="formData.customSubject" required
+                   class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" placeholder="Your Message"
+                      [(ngModel)]="formData.message" required
+                      rows="5"
+                      class="form-control"></textarea>
+          </div>
+
+          <div *ngIf="formSubmitStatus === 'success'" class="success-message">
+            ✓ Thank you! Your message has been sent successfully.
+          </div>
+
+          <button type="submit" class="submit-btn" [disabled]="!contactForm.valid">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
